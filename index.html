@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seguridad en Redes Sociales - 7mo Año</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap');
+        
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #020617;
+            color: white;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        .slide {
+            display: none;
+            height: 100vh;
+            width: 100vw;
+            padding: 2rem;
+            box-sizing: border-box;
+            animation: slideUp 0.5s ease-out;
+        }
+
+        .slide.active {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #fb7185, #c084fc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .card {
+            background: rgba(30, 41, 59, 0.5);
+            border: 1px solid rgba(251, 113, 133, 0.2);
+            border-radius: 2rem;
+            padding: 2.5rem;
+            max-width: 1000px;
+            backdrop-filter: blur(12px);
+            width: 90%;
+            max-height: 85vh;
+            overflow-y: auto;
+        }
+
+        .controls {
+            position: fixed;
+            bottom: 2rem;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            z-index: 100;
+        }
+
+        .btn-nav {
+            background: rgba(251, 113, 133, 0.1);
+            color: #fb7185;
+            padding: 0.8rem 2.2rem;
+            border-radius: 1rem;
+            cursor: pointer;
+            border: 1px solid rgba(251, 113, 133, 0.3);
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .btn-nav:hover {
+            background: #fb7185;
+            color: white;
+            transform: scale(1.05);
+        }
+
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 6px;
+            background: linear-gradient(90deg, #fb7185, #c084fc);
+            transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 1000;
+        }
+
+        .check-item {
+            @apply flex items-start gap-3 bg-slate-800/40 p-4 rounded-xl border border-slate-700/50 mb-3 text-left;
+        }
+
+        /* Custom scrollbar for cards */
+        .card::-webkit-scrollbar { width: 6px; }
+        .card::-webkit-scrollbar-thumb { background: #fb7185; border-radius: 10px; }
+    </style>
+</head>
+<body>
+
+    <div class="progress-bar" id="progress"></div>
+
+    <!-- 0. Portada -->
+    <div class="slide active" id="slide-0">
+        <div class="card">
+            <span class="text-rose-400 font-bold tracking-widest uppercase text-xs mb-4 block">Ciencias de la Computación - 7mo Año</span>
+            <h1 class="text-5xl md:text-7xl font-extrabold mb-6">Navegar sin <span class="gradient-text">Naufragar</span></h1>
+            <p class="text-xl text-slate-400 mb-8">Redes Sociales, Seguridad y Pensamiento Crítico</p>
+            <div class="flex justify-center gap-8 text-rose-500 opacity-70">
+                <i class="fab fa-tiktok text-4xl"></i>
+                <i class="fab fa-instagram text-4xl"></i>
+                <i class="fab fa-discord text-4xl"></i>
+                <i class="fas fa-user-shield text-4xl"></i>
+            </div>
+        </div>
+    </div>
+
+    <!-- 1. El Detective de Noticias (Fake News) -->
+    <div class="slide" id="slide-1">
+        <h2 class="text-4xl font-bold mb-6 text-rose-400">¿Cómo detectar información falsa?</h2>
+        <div class="card">
+            <p class="text-lg text-slate-300 mb-6">No todo lo que brilla en internet es oro. Aprende a filtrar:</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="check-item">
+                    <i class="fas fa-link text-rose-400 mt-1"></i>
+                    <div>
+                        <h4 class="font-bold">Verifica la URL</h4>
+                        <p class="text-sm">¿La página se llama "NoticiasUruguay.com" o algo raro como "noticias-real-123.net"? Los sitios oficiales son claros.</p>
+                    </div>
+                </div>
+                <div class="check-item">
+                    <i class="fas fa-calendar-alt text-rose-400 mt-1"></i>
+                    <div>
+                        <h4 class="font-bold">Mira la Fecha</h4>
+                        <p class="text-sm">A veces se comparten noticias de hace 5 años como si fueran de hoy para asustar a la gente.</p>
+                    </div>
+                </div>
+                <div class="check-item">
+                    <i class="fas fa-search-plus text-rose-400 mt-1"></i>
+                    <div>
+                        <h4 class="font-bold">Busca en Google</h4>
+                        <p class="text-sm">Si es verdad, aparecerá en otros portales conocidos (Subrayado, El País, Portal Ceibal).</p>
+                    </div>
+                </div>
+                <div class="check-item">
+                    <i class="fas fa-quote-left text-rose-400 mt-1"></i>
+                    <div>
+                        <h4 class="font-bold">¿Quién lo dice?</h4>
+                        <p class="text-sm">¿Es un experto o un usuario anónimo? Las fuentes importan más que los "Me gusta".</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. Retos Peligrosos -->
+    <div class="slide" id="slide-2">
+        <h2 class="text-4xl font-bold mb-6 text-rose-400">Desafíos (Challenges): ¿Diversión o Peligro?</h2>
+        <div class="card">
+            <h3 class="text-xl font-bold mb-6 text-amber-400">Antes de hacer un reto, hazte estas 3 preguntas:</h3>
+            <div class="space-y-4">
+                <div class="bg-amber-500/10 border border-amber-500/30 p-4 rounded-2xl flex items-center gap-4 text-left">
+                    <span class="text-3xl font-bold text-amber-500">1</span>
+                    <p><strong>¿Puede lastimarme a mí o a otros?</strong> Si implica fuego, asfixia, altura o algo que duela, es un NO absoluto.</p>
+                </div>
+                <div class="bg-amber-500/10 border border-amber-500/30 p-4 rounded-2xl flex items-center gap-4 text-left">
+                    <span class="text-3xl font-bold text-amber-500">2</span>
+                    <p><strong>¿Por qué lo hago?</strong> ¿Es porque es divertido o solo para ganar seguidores? Tu salud vale más que un Like.</p>
+                </div>
+                <div class="bg-amber-500/10 border border-amber-500/30 p-4 rounded-2xl flex items-center gap-4 text-left">
+                    <span class="text-3xl font-bold text-amber-500">3</span>
+                    <p><strong>¿Se lo mostraría a mis padres o profes?</strong> Si te da vergüenza o miedo contarlo, probablemente sea peligroso.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3. Diálogo Reflexivo -->
+    <div class="slide" id="slide-3">
+        <h2 class="text-4xl font-bold mb-8 text-rose-400">Zona de Reflexión</h2>
+        <div class="card border-l-4 border-rose-500">
+            <div class="space-y-8 text-left py-4">
+                <div class="flex items-center gap-6">
+                    <i class="fas fa-comments text-4xl text-rose-500"></i>
+                    <p class="text-xl">¿Alguna vez viste un reto en TikTok que te pareció "demasiado" peligroso?</p>
+                </div>
+                <div class="flex items-center gap-6">
+                    <i class="fas fa-question-circle text-4xl text-rose-500"></i>
+                    <p class="text-xl">¿Te has sentido presionado/a a hacer algo en redes sociales solo para encajar?</p>
+                </div>
+                <div class="flex items-center gap-6">
+                    <i class="fas fa-user-friends text-4xl text-rose-500"></i>
+                    <p class="text-xl">Si un amigo/a hace un reto arriesgado, ¿le dirías algo o solo mirarías?</p>
+                </div>
+            </div>
+            <p class="mt-6 text-sm italic text-slate-400">Recuerda: Ser valiente es saber decir "No" a lo que te pone en riesgo.</p>
+        </div>
+    </div>
+
+    <!-- 4. Riesgos Sociales (Breve recordatorio) -->
+    <div class="slide" id="slide-4">
+        <h2 class="text-4xl font-bold mb-8 text-rose-400">Riesgos Críticos</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-6xl">
+            <div class="card border-purple-500/30">
+                <h3 class="text-2xl font-bold text-purple-400 mb-3">Grooming</h3>
+                <p class="text-slate-300">Adultos usando perfiles falsos. No compartas fotos privadas ni webcam con gente que no conoces en persona.</p>
+            </div>
+            <div class="card border-pink-500/30">
+                <h3 class="text-2xl font-bold text-pink-400 mb-3">Ciberbullying</h3>
+                <p class="text-slate-300">Si un grupo se usa para burlarse de alguien, no participes. Reporta y bloquea si es necesario.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 5. Actividad Final -->
+    <div class="slide" id="slide-5">
+        <div class="card border-rose-500 border-2">
+            <h1 class="text-4xl font-extrabold mb-4 gradient-text">¡Misión: Protectores de la Red!</h1>
+            <p class="text-lg mb-6 text-slate-300">Trabajo en <strong>Parejas</strong> o <strong>Equipos de 3</strong>.</p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 text-left">
+                <div class="bg-slate-900/50 p-5 rounded-2xl border border-rose-500/20">
+                    <h4 class="font-bold text-rose-400 mb-3">¿Qué debe contener?</h4>
+                    <ul class="text-xs space-y-3">
+                        <li><i class="fas fa-check mr-2"></i> Expliquen cómo detectar una noticia falsa con un ejemplo inventado.</li>
+                        <li><i class="fas fa-check mr-2"></i> Inventen un "Challenge Saludable" (algo bueno para el mundo o para ustedes).</li>
+                        <li><i class="fas fa-check mr-2"></i> Den 3 consejos para alguien que está sufriendo ciberbullying.</li>
+                        <li><i class="fas fa-check mr-2"></i> Una reflexión final: "¿Cómo quiero ser recordado en internet?".</li>
+                    </ul>
+                </div>
+                <div class="bg-slate-900/50 p-5 rounded-2xl border border-emerald-500/20">
+                    <h4 class="font-bold text-emerald-400 mb-3">Pautas de Presentación:</h4>
+                    <ul class="text-xs space-y-3">
+                        <li><strong>Portada obligatoria:</strong> Asignatura, Integrantes y Fecha.</li>
+                        <li><strong>Formato:</strong> Canva, Genially, Powerpoint o similar.</li>
+                        <li><strong>Multimedia:</strong> Deben incluir **imágenes relevantes** que ayuden a entender los temas.</li>
+                        <li><strong>Creatividad:</strong> Usen colores y fuentes legibles.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="controls">
+        <button class="btn-nav" onclick="prevSlide()"><i class="fas fa-arrow-left mr-2"></i>Anterior</button>
+        <button class="btn-nav" onclick="nextSlide()">Siguiente<i class="fas fa-arrow-right mr-2"></i></button>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const progress = document.getElementById('progress');
+
+        function updateProgress() {
+            const percent = ((currentSlide + 1) / slides.length) * 100;
+            progress.style.width = percent + '%';
+        }
+
+        function showSlide(index) {
+            slides.forEach(s => s.classList.remove('active'));
+            slides[index].classList.add('active');
+            updateProgress();
+        }
+
+        function nextSlide() {
+            if (currentSlide < slides.length - 1) {
+                currentSlide++;
+                showSlide(currentSlide);
+            }
+        }
+
+        function prevSlide() {
+            if (currentSlide > 0) {
+                currentSlide--;
+                showSlide(currentSlide);
+            }
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === ' ') nextSlide();
+            if (e.key === 'ArrowLeft') prevSlide();
+        });
+
+        updateProgress();
+    </script>
+</body>
+</html>
